@@ -183,6 +183,17 @@
   .consent input { width:18px; height:18px; margin-top:4px; accent-color:#6A2BF0; }
   .brief-actions { display:flex; gap:14px; align-items:center; justify-content:flex-end; flex-wrap:wrap; margin-top:14px; }
   .brief-actions .small { margin-right:auto; }
+  .bgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 20px; margin-top:4px; }
+  .bgrid .full { grid-column:1 / -1; }
+  .bgrid .lbl { margin:16px 0 6px; }
+  .bens { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .req { color:var(--bad); font-weight:800; }
+  .fhint { display:block; font-size:13.5px; color:var(--muted); margin-top:5px; }
+  .ferr { display:block; font-size:13.5px; font-weight:600; color:var(--bad); margin-top:5px; }
+  .ferr:empty { display:none; }
+  input.bad, select.bad { border-color:var(--bad); box-shadow:0 0 0 3px rgba(194,55,44,.12); }
+  .layout-row { margin-top:6px; }
+  .layout-row select { max-width:680px; }
   .priv { margin:10px 0 0; }
   textarea[readonly] { background:#F7F5FF; color:#3A3566; }
   .create-row { display:flex; gap:18px; align-items:center; justify-content:flex-end; flex-wrap:wrap; margin-top:22px; }
@@ -266,6 +277,7 @@
     .features, .flow { grid-template-columns:1fr; }
     .chars { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .up { grid-template-columns:1fr; }
+    .bgrid, .bens { grid-template-columns:1fr; }
     .clap { display:none; } .gen-title { grid-template-columns:1fr; }
     .btn-create { width:100%; }
     .cta-band { padding:30px 24px; }
@@ -396,14 +408,98 @@
 
         <section class="card" id="formCard">
           <div class="card-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="url(#gP)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
-            <h2>Ad Brief</h2><span class="sub">Enter your brief for the advertisement</span></div>
-          <div class="tawrap">
-            <textarea id="brief" rows="5" maxlength="500" aria-label="Ad brief" placeholder="e.g., Promote a new herbal face wash by a Sri Lankan natural skincare brand. Price Rs. 1,250. Made with neem and aloe vera, keeps the skin clear and fresh in Sri Lankan weather. Friendly and trustworthy. Ask viewers to try it today. 30 seconds."></textarea>
-            <span class="count" id="briefCount">0 / 500</span>
+            <h2>Ad Brief</h2><span class="sub">Fill in the details of your advertisement</span></div>
+          <p class="small" style="margin:12px 0 0">Fields marked <span class="req">*</span> are required. Write the Sinhala names exactly as the ambassador should say them.</p>
+          <div class="bgrid" id="briefForm">
+            <div class="fld">
+              <label class="lbl" for="bBrandEn">Brand name (English) <span class="req">*</span></label>
+              <input id="bBrandEn" type="text" maxlength="60" autocomplete="off" placeholder="e.g., Sitha Arana">
+              <span class="ferr" id="e_bBrandEn"></span>
+            </div>
+            <div class="fld">
+              <label class="lbl" for="bBrandSi">Brand name in Sinhala <span class="req">*</span></label>
+              <input id="bBrandSi" type="text" maxlength="60" lang="si" autocomplete="off" placeholder="උදා: සිත අරණ">
+              <span class="ferr" id="e_bBrandSi"></span>
+            </div>
+            <div class="fld">
+              <label class="lbl" for="bProdEn">Product name (English) <span class="req">*</span></label>
+              <input id="bProdEn" type="text" maxlength="80" autocomplete="off" placeholder="e.g., Sitha Arana Herbal Tea">
+              <span class="ferr" id="e_bProdEn"></span>
+            </div>
+            <div class="fld">
+              <label class="lbl" for="bProdSi">Product name in Sinhala <span class="req">*</span></label>
+              <input id="bProdSi" type="text" maxlength="80" lang="si" autocomplete="off" placeholder="උදා: සිත අරණ ඖෂධීය තේ">
+              <span class="ferr" id="e_bProdSi"></span>
+            </div>
+            <div class="fld">
+              <label class="lbl" for="bCategory">Product category <span class="req">*</span></label>
+              <select id="bCategory">
+                <option value="">Choose a category …</option>
+                <option value="Food and beverages">Food and beverages</option>
+                <option value="Apparel and beauty">Apparel and beauty</option>
+                <option value="Technology, banking and telecom">Technology, banking and telecom</option>
+                <option value="Tourism and hotels">Tourism and hotels</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="ferr" id="e_bCategory"></span>
+            </div>
+            <div class="fld">
+              <label class="lbl" for="bType">Product type <span class="req">*</span></label>
+              <input id="bType" type="text" maxlength="60" autocomplete="off" placeholder="e.g., herbal tea">
+              <span class="ferr" id="e_bType"></span>
+            </div>
+            <div class="fld">
+              <label class="lbl" for="bPrice">Price (Rs.) <span class="req">*</span></label>
+              <input id="bPrice" type="text" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="e.g., 1250">
+              <span class="fhint">Numbers only – the ambassador says the price in Sinhala.</span>
+              <span class="ferr" id="e_bPrice"></span>
+            </div>
+            <div class="fld">
+              <label class="lbl" for="bDuration">Video length <span class="req">*</span></label>
+              <select id="bDuration">
+                <option value="15">15 seconds</option>
+                <option value="30">30 seconds</option>
+              </select>
+            </div>
+            <div class="fld full">
+              <label class="lbl" for="bBen1">Key benefits <span class="req">*</span> <small>– at least 2 (English or Sinhala); the 3rd is optional</small></label>
+              <div class="bens">
+                <input id="bBen1" type="text" maxlength="90" autocomplete="off" placeholder="1. e.g., Made with natural Sri Lankan herbs" aria-label="Benefit 1">
+                <input id="bBen2" type="text" maxlength="90" autocomplete="off" placeholder="2. e.g., Caffeine-free" aria-label="Benefit 2">
+                <input id="bBen3" type="text" maxlength="90" autocomplete="off" placeholder="3. Optional – e.g., A calm break after a busy day" aria-label="Benefit 3 (optional)">
+              </div>
+              <span class="ferr" id="e_bBen"></span>
+            </div>
+            <div class="fld">
+              <label class="lbl" for="bCta">Call to action <span class="req">*</span></label>
+              <select id="bCta">
+                <option value="අදම උත්සාහ කරන්න">අදම උත්සාහ කරන්න – Try it today</option>
+                <option value="අදම මිලදී ගන්න">අදම මිලදී ගන්න – Buy it today</option>
+                <option value="අදම ඇණවුම් කරන්න">අදම ඇණවුම් කරන්න – Order today</option>
+                <option value="වැඩි විස්තර සඳහා අමතන්න">වැඩි විස්තර සඳහා අමතන්න – Call us for details</option>
+                <option value="__other">Other – write your own (in Sinhala)</option>
+              </select>
+              <input id="bCtaOther" type="text" maxlength="60" lang="si" autocomplete="off" class="hidden" style="margin-top:8px" placeholder="Write it in Sinhala, e.g., අදම අපව අමතන්න" aria-label="Your own call to action in Sinhala">
+              <span class="ferr" id="e_bCta"></span>
+            </div>
+            <div class="fld">
+              <label class="lbl" for="bTone">Tone <small>(optional)</small></label>
+              <select id="bTone">
+                <option value="Friendly">Friendly</option>
+                <option value="Trustworthy">Trustworthy</option>
+                <option value="Energetic">Energetic</option>
+                <option value="Professional">Professional</option>
+              </select>
+            </div>
+            <div class="fld full">
+              <label class="lbl" for="bContact">Contact, website or page <small>(optional – shown on the last screen, not spoken)</small></label>
+              <input id="bContact" type="text" maxlength="80" autocomplete="off" placeholder="e.g., www.sitharana.lk  or  077 123 4567">
+            </div>
           </div>
           <p class="small priv">Please don’t include confidential or personal information – the brief is processed by Google Gemini.</p>
           <div class="brief-actions">
             <span class="small" id="step1Hint">Sign in with your access code to generate the script.</span>
+            <button class="btn white" id="btnClearBrief" type="button" style="border-radius:999px;padding:11px 20px;font-size:15px">Clear form</button>
             <button class="btn" id="btnScript" type="button" disabled style="border-radius:999px;padding:13px 26px;font-size:17px"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8zM18 13l.9 2.1 2.1.9-2.1.9L18 19l-.9-2.1L15 16l2.1-.9z"/></svg>Generate Script</button>
           </div>
           <div id="scriptStatus" class="status hidden" aria-live="polite"></div>
@@ -452,6 +548,13 @@
             <label class="btn white" for="logo" style="padding:9px 16px;font-size:15px">Add brand logo <span class="small">(optional)</span></label>
             <input id="logo" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
             <img id="logoPrev" class="hidden" alt="Logo preview">
+          </div>
+          <div class="layout-row">
+            <label class="lbl" for="vLayout">Video layout</label>
+            <select id="vLayout">
+              <option value="ad">Standard ad – the product is shown large in the middle part</option>
+              <option value="focus">Ambassador focus – the ambassador stays large, the product is shown small</option>
+            </select>
           </div>
         </section>
 
@@ -676,10 +779,81 @@ function updateSteps() {
   if (S.videoDone) cur = -1;
   [...$("vsteps").children].forEach((li, i) => { li.className = i === cur ? "cur" : (done[i] ? "done" : ""); });
 }
-$("brief").addEventListener("input", () => {
-  $("briefCount").textContent = `${$("brief").value.length} / 500`;
-  $("briefChanged").classList.toggle("hidden", !(S.scriptDone && $("brief").value.trim() !== S.briefAtScript));
+
+// ---------- brief form ----------
+const BRIEF_IDS = ["bBrandEn", "bBrandSi", "bProdEn", "bProdSi", "bCategory", "bType", "bPrice", "bDuration", "bBen1", "bBen2", "bBen3",
+  "bCta", "bCtaOther", "bTone", "bContact"];
+const ERR_OF = { bBen1: "e_bBen", bBen2: "e_bBen", bBen3: "e_bBen", bCtaOther: "e_bCta" };
+const SI = /[\u0D80-\u0DFF]/;
+const val = (id) => $(id).value.replace(/\s+/g, " ").trim();
+let briefTouched = false;
+function briefData() {
+  const cta = $("bCta").value === "__other" ? val("bCtaOther") : $("bCta").value;
+  return { asvba_brief: 2, brand_en: val("bBrandEn"), brand_si: val("bBrandSi"), product_en: val("bProdEn"), product_si: val("bProdSi"),
+    category: $("bCategory").value, product_type: val("bType"), price: val("bPrice").replace(/[^\d]/g, ""),
+    benefits: ["bBen1", "bBen2", "bBen3"].map(val).filter(Boolean), cta, duration: Number($("bDuration").value) || 15,
+    tone: $("bTone").value, contact: val("bContact") };
+}
+function briefErrors() {
+  const b = briefData(), e = {};
+  if (!b.brand_en) e.bBrandEn = "Write the brand name.";
+  if (!b.brand_si) e.bBrandSi = "Write the brand name in Sinhala letters.";
+  else if (!SI.test(b.brand_si)) e.bBrandSi = "Use Sinhala letters here – the ambassador says this name.";
+  if (!b.product_en) e.bProdEn = "Write the product name.";
+  if (!b.product_si) e.bProdSi = "Write the product name in Sinhala letters.";
+  else if (!SI.test(b.product_si)) e.bProdSi = "Use Sinhala letters here – the ambassador says this name.";
+  if (!b.category) e.bCategory = "Choose a category.";
+  if (!b.product_type) e.bType = "Write what the product is, e.g., herbal tea.";
+  const p = val("bPrice");
+  if (!p) e.bPrice = "Write the price.";
+  else if (!/^(rs\.?|රු\.?)?\s*[\d,\s]+$/i.test(p) || !Number(b.price)) e.bPrice = "Numbers only, e.g., 1250.";
+  if (b.benefits.length < 2) {
+    const miss = ["bBen1", "bBen2", "bBen3"].filter((id) => !val(id)).slice(0, 2 - b.benefits.length);
+    for (const id of miss) e[id] = "Write at least 2 benefits.";
+  }
+  if ($("bCta").value === "__other") {
+    if (!b.cta) e.bCtaOther = "Write your call to action in Sinhala.";
+    else if (!SI.test(b.cta)) e.bCtaOther = "Use Sinhala letters – the ambassador says this.";
+  } else if (!b.cta) e.bCta = "Choose a call to action.";
+  return e;
+}
+function showBriefErrors(e) {
+  const msgs = {};
+  for (const id of BRIEF_IDS) { $(id).classList.toggle("bad", !!e[id]); if (e[id]) msgs[ERR_OF[id] || "e_" + id] = e[id]; }
+  document.querySelectorAll("#briefForm .ferr").forEach((el) => { el.textContent = msgs[el.id] || ""; });
+}
+function saveBrief() { const o = {}; for (const id of BRIEF_IDS) o[id] = $(id).value; LS.set("asvba_brief_form", JSON.stringify(o)); }
+function restoreBrief() {
+  let o = null; try { o = JSON.parse(LS.get("asvba_brief_form") || "null"); } catch (e) { }
+  if (o) for (const id of BRIEF_IDS) {
+    const el = $(id); if (typeof o[id] !== "string" || !el) continue;
+    if (el.tagName !== "SELECT" || [...el.options].some((x) => x.value === o[id])) el.value = o[id];
+  }
+  $("bCtaOther").classList.toggle("hidden", $("bCta").value !== "__other");
+}
+function briefChangedNote() {
+  $("briefChanged").classList.toggle("hidden", !(S.scriptDone && JSON.stringify(briefData()) !== S.briefAtScript));
+}
+for (const id of BRIEF_IDS) {
+  $(id).addEventListener($(id).tagName === "SELECT" ? "change" : "input", () => {
+    if (id === "bCta") {
+      const other = $("bCta").value === "__other";
+      $("bCtaOther").classList.toggle("hidden", !other); if (other) $("bCtaOther").focus();
+    }
+    saveBrief();
+    if (briefTouched) {
+      const e = briefErrors(); showBriefErrors(e);
+      if (!Object.keys(e).length && $("scriptStatus").textContent.startsWith("Please fill in")) $("scriptStatus").classList.add("hidden");
+    }
+    briefChangedNote();
+  });
+}
+$("btnClearBrief").addEventListener("click", () => {
+  if (S.busy || !confirm("Clear all fields of the brief?")) return;
+  for (const id of BRIEF_IDS) { const el = $(id); el.value = el.tagName === "SELECT" ? el.options[0].value : ""; }
+  $("bCtaOther").classList.add("hidden"); briefTouched = false; showBriefErrors({}); saveBrief(); briefChangedNote(); $("bBrandEn").focus();
 });
+restoreBrief();
 
 // ---------- characters ----------
 async function loadChars() {
@@ -903,9 +1077,12 @@ function lockScript(locked) {
 }
 $("btnScript").addEventListener("click", async () => {
   if (S.busy) return;
-  const brief = $("brief").value.trim();
   const st = $("scriptStatus");
-  if (brief.length < 15) return show(st, "Write the ad brief first – at least one full sentence.", "bad");
+  briefTouched = true;
+  const errs = briefErrors(); showBriefErrors(errs);
+  const firstBad = BRIEF_IDS.find((id) => errs[id]);
+  if (firstBad) { $(firstBad).focus(); return show(st, "Please fill in the fields marked in red.", "bad"); }
+  const brief = JSON.stringify(briefData());
   S.busy = true; S.scriptDone = false; S.confirmed = false; S.videoStarted = false; S.videoDone = false; canStart();
   $("reviewCard").classList.add("hidden"); $("resultCard").classList.add("hidden"); $("videoStatus").classList.add("hidden");
   $("steps2").classList.add("hidden"); $("briefChanged").classList.add("hidden"); updateSteps();
@@ -930,6 +1107,12 @@ $("btnScript").addEventListener("click", async () => {
 });
 
 // ---------- review: edit + confirm (human approval) ----------
+function fieldsWithLayout() {
+  const raw = $("fields").value.trim();
+  try { const o = raw ? JSON.parse(raw) : {}; if (o && typeof o === "object" && !Array.isArray(o)) { o.layout = $("vLayout").value; return JSON.stringify(o, null, 2); } }
+  catch (e) { }
+  return raw;
+}
 function scriptProblems(text) {
   const msgs = [], t = text.replace(/\s+/g, " ").trim();
   if (t.split(" ").filter(Boolean).length < 5) msgs.push("the script is too short");
@@ -1023,7 +1206,7 @@ $("btnVideo").addEventListener("click", async () => {
     const logo = $("logo").files[0] ? await S.api.upload($("logo").files[0]) : null;
     show(el, "Making your video – Sinhala voice first, then the ambassador. Keep this page open; if it closes, come back later and choose “Show it”.");
     const out = await call("/generate_video",
-      [code(), runId, $("script").value, $("fields").value, $("reviewer").value, av, prod, logo, S.char.voice],
+      [code(), runId, $("script").value, fieldsWithLayout(), $("reviewer").value, av, prod, logo, S.char.voice],
       (d) => { if (kindOf(d[0]) === "") { show(el, progressText(d[0], queue)); renderSteps($("steps2"), 2, 5, d[0], false); } },
       );
     if (kindOf(out[0]) === "bad") { show(el, errText(out[0]), "bad"); $("steps2").classList.add("hidden"); S.videoStarted = false; }
@@ -1092,9 +1275,12 @@ function mockApi() {
         setup: { tts: "ready", sadtalker: "ready", latentsync: "ready" }, pipeline: "demo" })];
       if (data[0] !== "demo") return ["❌ Wrong access code.", "", "", "", ""].slice(0, name === "generate_script" ? 5 : 3);
       if (name === "generate_script") {
+        let b = {}; try { b = JSON.parse(data[1]); } catch (e) { }
         for (const s of ["Llama-3-Sinhala draft", "Gemini script"]) { onData([`⏳ **${s}** – 0.1 min`, "", "", "", ""]); await wait(600); }
         return ["✅ Script ready (9 words, run DEMO).", "(demo draft)", "නැවුම් ස්වාභාවික සමක් සඳහා අපේ ඖෂධීය මුහුණු සෝදනය අදම උත්සාහ කරන්න.",
-          JSON.stringify({ brand_name: "Demo brand", cta_si: "අදම උත්සාහ කරන්න" }, null, 2), "DEMO"];
+          JSON.stringify({ brand_name: b.brand_en || "Demo brand", brand_name_si: b.brand_si || "", product_name_si: b.product_si || "",
+            price_text: b.price ? `Rs. ${Number(b.price).toLocaleString("en-US")}` : "", cta_si: b.cta || "අදම උත්සාහ කරන්න",
+            target_seconds: b.duration || 15, layout: "ad" }, null, 2), "DEMO"];
       }
       for (const s of ["SinhalaVITS voice", "SadTalker", "LatentSync 1.5", "Ad composer"]) { onData([`⏳ **${s}** – 0.1 min`, null, null]); await wait(600); }
       return ["❌ This is the demo: no real video is made. Sign in to the AI studio with your access code to make one.", null, null];

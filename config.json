@@ -1,8 +1,8 @@
 {
-  "backend_url": "https://7179f1bf8d066404a3.gradio.live",
-  "updated_utc": "2026-11-26T19:57:28+00:00",
-  "expires_utc": "2026-11-27T07:57:28+00:00",
+  "backend_url": "https://lines-julia-priced-surely.trycloudflare.com",
+  "updated_utc": "2026-11-29T09:38:29+00:00",
+  "expires_utc": "2026-11-29T21:38:29+00:00",
   "note": "written automatically by the ASVBA Kaggle backend",
   "contact_email": "",
-  "studio_site_url": "https://7179f1bf8d066404a3.gradio.live/asvba/"
+  "studio_site_url": "https://lines-julia-priced-surely.trycloudflare.com/asvba/"
 }

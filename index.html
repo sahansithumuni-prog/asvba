@@ -1013,6 +1013,7 @@ async function connect() {
     S.api = MOCK ? mockApi() : restApi(S.url);
     const out = await withTimeout(call("/status", [code()]), 45000, "no answer after 45 s (status)");
     const st = JSON.parse(out[0]);
+    S.clsDatasetRouting = st.cls_dataset_avatar_selection === 1;
     const failed = Object.entries(st.setup || {}).filter(([, v]) => v === "failed").map(([k]) => SETUP_NAMES[k] || k);
     const setup = Object.entries(st.setup || {}).filter(([, v]) => v === "setting up").map(([k]) => SETUP_NAMES[k] || k);
     const info = (setup.length ? `Still starting: ${setup.join(", ")}. You can already write a script.` : failed.length ? "" : "All parts of the studio are ready.") +
@@ -1193,6 +1194,10 @@ $("btnVideo").addEventListener("click", async () => {
   if (!S.confirmed) return show(el, "Confirm the script first.", "bad");
   if (!S.char || (S.char.id === "own" && !S.avatarFile)) return show(el, "Select a character first.", "bad");
   if (!$("consent").checked) return show(el, "Tick the confirmation box to continue.", "bad");
+  const useDataset = S.char.id === "dilan";
+  if (useDataset && !MOCK && !S.clsDatasetRouting) return show(el, "Dilan requires the updated CLS dataset-enabled studio. Ask the ASVBA team to restart the studio with the updated notebook.", "bad");
+  if (useDataset && JSON.parse(S.briefAtScript || "{}").category !== $("bCategory").value)
+    return show(el, "The product category changed. Generate and confirm the script again before creating the video.", "bad");
   S.busy = true; S.videoDone = false; S.videoStarted = true; canStart(); $("resultCard").classList.add("hidden");
   const runId = S.runId;
   LS.set("asvba_last_run", JSON.stringify({ run: runId, url: S.url, t: Date.now() }));
@@ -1201,12 +1206,15 @@ $("btnVideo").addEventListener("click", async () => {
   let queue = "";
   try {
     show(el, "Uploading the pictures …");
-    const av = await S.api.upload(await avatarFile());
+    const av = useDataset ? null : await S.api.upload(await avatarFile());
+    // Existing API schema retained; the backend removes this reserved field before composing the ad.
+    const videoFields = JSON.parse(fieldsWithLayout());
+    videoFields._asvba_character_id = S.char.id;
     const prod = $("product").files[0] ? await S.api.upload($("product").files[0]) : null;
     const logo = $("logo").files[0] ? await S.api.upload($("logo").files[0]) : null;
     show(el, "Making your video – Sinhala voice first, then the ambassador. Keep this page open; if it closes, come back later and choose “Show it”.");
     const out = await call("/generate_video",
-      [code(), runId, $("script").value, fieldsWithLayout(), $("reviewer").value, av, prod, logo, S.char.voice],
+      [code(), runId, $("script").value, JSON.stringify(videoFields), $("reviewer").value, av, prod, logo, S.char.voice],
       (d) => { if (kindOf(d[0]) === "") { show(el, progressText(d[0], queue)); renderSteps($("steps2"), 2, 5, d[0], false); } },
       );
     if (kindOf(out[0]) === "bad") { show(el, errText(out[0]), "bad"); $("steps2").classList.add("hidden"); S.videoStarted = false; }

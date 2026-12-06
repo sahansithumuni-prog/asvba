@@ -45,3 +45,13 @@ If the page closes during the video: open it again, Sign In, **Show it**.
 
 ## 5. Each studio session (team)
 Kaggle → `ASVBA_WebApp_v0.4_Kaggle.ipynb` → GPU T4 x2, Internet On, Secrets `GEMINI_API_KEY`, `HF_TOKEN`, `ASVBA_APP_PASSWORD` (+ `GITHUB_TOKEN`, `ASVBA_SITE_REPO`) → **Run All** → keep the tab open (max 12 h) → Stop session when finished.
+
+## 6. Objective 02 – Dataset-driven Dilan avatar (CLS)
+- Deploy this updated website together with `asvba-site-test_CLS_dataset_v1.ipynb`. The original `/generate_video` API argument count is unchanged.
+- Add **one** private Kaggle dataset containing the prepared `manifest.csv` and `images/` directory (extract the supplied identity dataset ZIP before uploading if Kaggle does not unpack it). The notebook also accepts the intact named identity dataset ZIP.
+- Both prepared v0.1 and v1.0 assets are supported; if both are attached, v1.0 is preferred. Optional environment variable `ASVBA_CLS_DATASET_ROOT` may point to the extracted dataset folder or exact archive.
+- Dilan shows the master profile. The studio resolves the stored brief category to an allowlisted P05 image, checks SHA-256 and RGB PNG dimensions, and uses M2 voice. No new portrait is generated; PC01/NC01 are never selected. Missing or invalid data stops Dilan generation instead of silently using an unrelated image.
+- Other preset and custom avatars still use the existing upload path. Do not change category after script generation without regenerating the script.
+- Inspect `/kaggle/working/asvba_logs/<run>/run_log.json`: `cls_localization` records category, dataset version, variant and actual input hash. This is routing evidence, not a validated facial identity or consumer acceptance result.
+- v0.1 Apparel is a formal shirt mismatch; v1.0 corrects this. Tourism suitability remains pending.
+- The previous startup self-test is unchanged. Test the five Dilan categories and one other preset/custom avatar in Kaggle before claiming end-to-end validation.
